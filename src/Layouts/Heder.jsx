@@ -141,7 +141,7 @@ export const Heder = () => {
               <li className="pt-2">
                 <a
                   href="mailto:mdsohelrana.dev7@gmail.com?subject=Resume%20Request%20-%20Sohel%20Rana"
-                  className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download CV</span>

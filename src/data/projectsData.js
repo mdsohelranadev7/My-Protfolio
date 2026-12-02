@@ -15,14 +15,14 @@ export const projectsData = [
   },
   {
     id: 2,
-    title: 'Random Password Generator',
+    title: 'Xilancer Lab',
     description:
       'A modern security utility that generates strong, customizable passwords with instant copy-to-clipboard, custom lengths, and strength evaluation.',
     image:
       'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=800&auto=format&fit=crop',
     category: 'JavaScript',
     technologies: ['JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'],
-    liveLink: 'https://mdsohelranadev7.github.io/Random-password-Genarate/',
+    liveLink: 'https://mysohel.vercel.app/',
     githubLink: 'https://github.com/mdsohelranadev7/Random-password-Genarate',
     status: 'completed',
   },
