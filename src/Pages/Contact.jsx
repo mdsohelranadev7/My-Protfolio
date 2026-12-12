@@ -139,7 +139,7 @@ const Contact = () => {
       value: '+880 1309497761',
       subValue: 'Available: Sun - Thu, 9am - 8pm BST',
       link: 'tel:+8801XXXXXXXXX',
-   
+
       bgColor: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400',
     },
     {
@@ -252,10 +252,10 @@ const Contact = () => {
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: formData.subject.trim(),
-          message: formData.message.trim(),
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
         },
         {
           publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
@@ -487,11 +487,10 @@ const Contact = () => {
                         onChange={handleInputChange}
                         placeholder="John Doe"
                         disabled={isSubmitting}
-                        className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${
-                          errors.name
+                        className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${errors.name
                             ? 'border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 dark:border-rose-500/70 dark:bg-rose-950/20'
                             : 'border-slate-200 bg-slate-50/50 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800/60 dark:focus:border-blue-500 dark:focus:bg-slate-800'
-                        }`}
+                          }`}
                       />
                     </div>
 
@@ -521,11 +520,10 @@ const Contact = () => {
                         onChange={handleInputChange}
                         placeholder="john@example.com"
                         disabled={isSubmitting}
-                        className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${
-                          errors.email
+                        className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${errors.email
                             ? 'border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 dark:border-rose-500/70 dark:bg-rose-950/20'
                             : 'border-slate-200 bg-slate-50/50 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800/60 dark:focus:border-blue-500 dark:focus:bg-slate-800'
-                        }`}
+                          }`}
                       />
                     </div>
 
@@ -557,11 +555,10 @@ const Contact = () => {
                       onChange={handleInputChange}
                       placeholder="Project Inquiry / Hiring / Collaboration"
                       disabled={isSubmitting}
-                      className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${
-                        errors.subject
+                      className={`w-full rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${errors.subject
                           ? 'border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 dark:border-rose-500/70 dark:bg-rose-950/20'
                           : 'border-slate-200 bg-slate-50/50 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800/60 dark:focus:border-blue-500 dark:focus:bg-slate-800'
-                      }`}
+                        }`}
                     />
                   </div>
 
@@ -598,11 +595,10 @@ const Contact = () => {
                       onChange={handleInputChange}
                       placeholder="Hi Sohel, I'm reaching out regarding..."
                       disabled={isSubmitting}
-                      className={`w-full resize-y rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${
-                        errors.message
+                      className={`w-full resize-y rounded-xl border px-4 py-3 text-sm text-slate-800 placeholder-slate-400 transition-all duration-200 outline-none dark:text-slate-100 dark:placeholder-slate-500 ${errors.message
                           ? 'border-rose-400 bg-rose-50/30 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/10 dark:border-rose-500/70 dark:bg-rose-950/20'
                           : 'border-slate-200 bg-slate-50/50 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-slate-700 dark:bg-slate-800/60 dark:focus:border-blue-500 dark:focus:bg-slate-800'
-                      }`}
+                        }`}
                     />
                   </div>
 
