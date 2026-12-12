@@ -1,4 +1,6 @@
+
 import { useState } from 'react'
+import emailjs from '@emailjs/browser'
 import Container from '../components/Container'
 import {
   Mail,
@@ -18,9 +20,7 @@ import {
 } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaFacebook } from 'react-icons/fa'
 
-/**
- * Reusable Contact Information Card Component with Light & Dark Mode
- */
+// Contact Information Card
 const ContactInfoCard = ({
   icon: Icon,
   title,
@@ -36,14 +36,11 @@ const ContactInfoCard = ({
 
   return (
     <div className="group relative flex items-start gap-4 rounded-2xl border border-slate-200/90 bg-white/90 p-4 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-blue-500/50 sm:p-5">
-      {/* Icon Badge */}
-      <div
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${bgColor} shadow-sm transition-transform duration-300 group-hover:scale-105`}
-      >
+
+      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${bgColor} shadow-sm transition-transform duration-300 group-hover:scale-105`}>
         <Icon className="h-6 w-6" />
       </div>
 
-      {/* Details */}
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
           {title}
@@ -68,11 +65,12 @@ const ContactInfoCard = ({
         </div>
 
         {subValue && (
-          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{subValue}</p>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            {subValue}
+          </p>
         )}
       </div>
 
-      {/* Copy Button */}
       {copyValue && (
         <button
           type="button"
@@ -92,9 +90,7 @@ const ContactInfoCard = ({
   )
 }
 
-/**
- * Reusable Social Link Button Component with Light & Dark Mode
- */
+// Social Link Button
 const SocialLinkButton = ({ name, icon: Icon, url, hoverStyles }) => (
   <a
     href={url}
@@ -107,10 +103,9 @@ const SocialLinkButton = ({ name, icon: Icon, url, hoverStyles }) => (
   </a>
 )
 
-/**
- * Main Contact Page Component with Light & Dark Mode
- */
+// Main Contact Component
 const Contact = () => {
+
   // Form Input States
   const [formData, setFormData] = useState({
     name: '',
@@ -119,32 +114,32 @@ const Contact = () => {
     message: '',
   })
 
-  // Feedback & UI States
+  // Feedback States
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [copiedItem, setCopiedItem] = useState('')
 
-  // Contact Information Data
+  // Contact Information
   const contactList = [
     {
       id: 'email',
       icon: Mail,
       title: 'Email Address',
-      value: 'hello@example.com',
+      value: 'mdsohelrana.dev7@gmail.com',
       subValue: 'Direct: mdsohelrana.dev7@gmail.com',
-      link: 'mailto:hello@example.com',
-      copyValue: 'hello@example.com',
+      link: 'mailto:mdsohelrana.dev7@gmail.com',
       bgColor: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400',
     },
     {
       id: 'phone',
       icon: Phone,
       title: 'Phone Number',
-      value: '+880 1XXXXXXXXX',
+      value: '+880 1309497761',
       subValue: 'Available: Sun - Thu, 9am - 8pm BST',
       link: 'tel:+8801XXXXXXXXX',
-      copyValue: '+880 1XXXXXXXXX',
+   
       bgColor: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400',
     },
     {
@@ -158,7 +153,7 @@ const Contact = () => {
     },
   ]
 
-  // Social Links Data
+  // Social Links
   const socialLinks = [
     {
       name: 'GitHub',
@@ -180,18 +175,23 @@ const Contact = () => {
     },
   ]
 
-  // Handle Copy to Clipboard
+  // Copy to Clipboard
   const handleCopy = (text, id) => {
     navigator.clipboard.writeText(text)
     setCopiedItem(id)
+
     setTimeout(() => {
       setCopiedItem('')
     }, 2000)
   }
 
-  // Handle Form Input Change with Error Removal
+  // Handle Input Change
   const handleInputChange = (e) => {
     const { name, value } = e.target
+
+    setSubmitError('')
+    setIsSubmitted(false)
+
     setFormData((prev) => ({
       ...prev,
       [name]: value,
@@ -205,7 +205,7 @@ const Contact = () => {
     }
   }
 
-  // Form Validation Logic
+  // Form Validation
   const validateForm = () => {
     const newErrors = {}
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
@@ -219,7 +219,7 @@ const Contact = () => {
     if (!formData.email.trim()) {
       newErrors.email = 'Email address is required.'
     } else if (!emailRegex.test(formData.email.trim())) {
-      newErrors.email = 'Please provide a valid email address (e.g. name@domain.com).'
+      newErrors.email = 'Please provide a valid email address.'
     }
 
     if (!formData.subject.trim()) {
@@ -231,34 +231,58 @@ const Contact = () => {
     if (!formData.message.trim()) {
       newErrors.message = 'Message is required.'
     } else if (formData.message.trim().length < 10) {
-      newErrors.message = 'Please write at least 10 characters for your message.'
+      newErrors.message = 'Please write at least 10 characters.'
     }
 
     setErrors(newErrors)
     return Object.keys(newErrors).length === 0
   }
 
-  // Handle Form Submission
-  const handleSubmit = (e) => {
+  // EmailJS Form Submission
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setSubmitError('')
 
-    if (!validateForm()) {
-      return
-    }
+    if (!validateForm()) return
 
     setIsSubmitting(true)
 
-    setTimeout(() => {
-      setIsSubmitting(false)
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          subject: formData.subject.trim(),
+          message: formData.message.trim(),
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      )
+
       setIsSubmitted(true)
+
       setFormData({
         name: '',
         email: '',
         subject: '',
         message: '',
       })
+
       setErrors({})
-    }, 1200)
+
+    } catch (error) {
+      console.error('EmailJS error:', error)
+
+      setSubmitError(
+        'Sorry, your message could not be sent. Please try again later.'
+      )
+
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -266,15 +290,17 @@ const Contact = () => {
       id="contact"
       className="scroll-mt-20 sm:scroll-mt-24 relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-blue-50/40 py-16 transition-colors duration-300 dark:from-slate-950 dark:via-slate-900/40 dark:to-slate-950 sm:py-24"
     >
-      {/* Background Decorative Blur Gradients */}
+
+      {/* Background Gradients */}
       <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-200/40 blur-3xl dark:bg-blue-900/10" />
       <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-indigo-200/40 blur-3xl dark:bg-indigo-900/10" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[500px] rounded-full bg-sky-100/30 blur-3xl dark:bg-sky-900/10" />
 
       <Container className="relative px-4 sm:px-6 lg:px-8">
-        
-        {/* ================= 1. HERO SECTION ================= */}
+
+        {/* Hero Section */}
         <div className="mx-auto max-w-3xl text-center">
+
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/90 px-4 py-1.5 text-xs font-semibold tracking-wider text-blue-700 uppercase shadow-sm dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300">
             <Sparkles className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
             <span>Get In Touch</span>
@@ -290,18 +316,20 @@ const Contact = () => {
           <p className="mt-4 text-base text-slate-600 transition-colors dark:text-slate-400 sm:text-lg lg:text-xl">
             Have a project in mind? Let's discuss how we can work together.
           </p>
+
         </div>
 
-        {/* ================= MAIN TWO-COLUMN LAYOUT ================= */}
+        {/* Main Layout */}
         <div className="mt-12 grid grid-cols-1 gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-10">
-          
-          {/* ================= 2. CONTACT INFORMATION SECTION ================= */}
+
+          {/* Contact Information */}
           <div className="space-y-6 lg:col-span-5">
-            {/* Section Heading */}
+
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-slate-900 transition-colors dark:text-white">
                 Contact Information
               </h2>
+
               <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors dark:text-slate-400">
                 Feel free to reach out directly through any of the channels below, or submit the contact form. I look forward to collaborating with you!
               </p>
@@ -325,28 +353,34 @@ const Contact = () => {
               ))}
             </div>
 
-            {/* Work Availability Badge Card */}
+            {/* Availability Card */}
             <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/80 to-indigo-50/50 p-5 shadow-sm dark:border-blue-900/40 dark:from-blue-950/30 dark:to-indigo-950/20">
+
               <div className="flex items-center gap-3">
                 <span className="relative flex h-3 w-3">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
                 </span>
+
                 <span className="text-sm font-semibold text-slate-800 transition-colors dark:text-slate-200">
                   Open for Freelance Projects & Full-time Roles
                 </span>
               </div>
+
               <div className="mt-3 flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400">
                 <Clock className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                 <span>Quick turnaround — typical reply within 24 hours</span>
               </div>
+
             </div>
 
-            {/* Social Links Card */}
+            {/* Social Links */}
             <div className="rounded-2xl border border-slate-200/90 bg-white/90 p-5 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/90">
+
               <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                 Find Me On Social Media
               </h3>
+
               <div className="mt-3 flex flex-wrap gap-3">
                 {socialLinks.map((social) => (
                   <SocialLinkButton
@@ -358,41 +392,63 @@ const Contact = () => {
                   />
                 ))}
               </div>
+
             </div>
           </div>
 
-          {/* ================= 3. CONTACT FORM SECTION ================= */}
+          {/* Contact Form */}
           <div className="lg:col-span-7">
+
             <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/60 transition-colors dark:border-slate-800 dark:bg-slate-900 dark:shadow-none sm:p-8 lg:p-10">
-              
+
               {/* Form Header */}
               <div className="mb-8">
+
                 <div className="inline-flex items-center gap-2 rounded-lg bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
                   <MessageSquare className="h-3.5 w-3.5" />
                   <span>Send a Message</span>
                 </div>
+
                 <h3 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 transition-colors dark:text-white">
                   Got an Idea? Send Me a Note
                 </h3>
+
                 <p className="mt-1 text-sm text-slate-600 transition-colors dark:text-slate-400">
                   I'd love to hear about your ideas, questions, or project proposals.
                 </p>
+
               </div>
 
-              {/* SUCCESS MESSAGE ALERT */}
+              {/* Error Message */}
+              {submitError && (
+                <div
+                  role="alert"
+                  className="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/30 dark:text-rose-300"
+                >
+                  {submitError}
+                </div>
+              )}
+
+              {/* Success Message */}
               {isSubmitted && (
                 <div className="mb-8 rounded-2xl border border-emerald-200 bg-emerald-50/90 p-6 text-emerald-900 shadow-sm transition-all duration-300 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
+
                   <div className="flex items-start gap-4">
+
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/60 dark:text-emerald-400">
                       <CheckCircle2 className="h-6 w-6" />
                     </div>
+
                     <div className="flex-1">
+
                       <h4 className="text-base font-bold text-emerald-900 dark:text-emerald-100">
                         Message Sent Successfully!
                       </h4>
+
                       <p className="mt-1 text-sm text-emerald-700 dark:text-emerald-300">
                         Thank you for reaching out! Your message has been sent successfully. I will review it and reply as soon as possible.
                       </p>
+
                       <button
                         type="button"
                         onClick={() => setIsSubmitted(false)}
@@ -401,18 +457,19 @@ const Contact = () => {
                         <span>Send another message</span>
                         <ArrowRight className="h-3 w-3" />
                       </button>
+
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* FORM FIELDS */}
+              {/* Form */}
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                
-                {/* Full Name & Email Fields Row */}
+
+                {/* Name and Email */}
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                  
-                  {/* Full Name Field */}
+
+                  {/* Name */}
                   <div>
                     <label
                       htmlFor="name"
@@ -420,6 +477,7 @@ const Contact = () => {
                     >
                       Full Name <span className="text-rose-500">*</span>
                     </label>
+
                     <div className="mt-2">
                       <input
                         type="text"
@@ -436,6 +494,7 @@ const Contact = () => {
                         }`}
                       />
                     </div>
+
                     {errors.name && (
                       <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
@@ -444,7 +503,7 @@ const Contact = () => {
                     )}
                   </div>
 
-                  {/* Email Address Field */}
+                  {/* Email */}
                   <div>
                     <label
                       htmlFor="email"
@@ -452,6 +511,7 @@ const Contact = () => {
                     >
                       Email Address <span className="text-rose-500">*</span>
                     </label>
+
                     <div className="mt-2">
                       <input
                         type="email"
@@ -468,6 +528,7 @@ const Contact = () => {
                         }`}
                       />
                     </div>
+
                     {errors.email && (
                       <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" />
@@ -475,9 +536,10 @@ const Contact = () => {
                       </p>
                     )}
                   </div>
+
                 </div>
 
-                {/* Subject Field */}
+                {/* Subject */}
                 <div>
                   <label
                     htmlFor="subject"
@@ -485,6 +547,7 @@ const Contact = () => {
                   >
                     Subject <span className="text-rose-500">*</span>
                   </label>
+
                   <div className="mt-2">
                     <input
                       type="text"
@@ -501,6 +564,7 @@ const Contact = () => {
                       }`}
                     />
                   </div>
+
                   {errors.subject && (
                     <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
@@ -509,8 +573,9 @@ const Contact = () => {
                   )}
                 </div>
 
-                {/* Message (Textarea) Field */}
+                {/* Message */}
                 <div>
+
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="message"
@@ -518,10 +583,12 @@ const Contact = () => {
                     >
                       Message <span className="text-rose-500">*</span>
                     </label>
+
                     <span className="text-xs text-slate-400 dark:text-slate-500">
                       {formData.message.length} characters
                     </span>
                   </div>
+
                   <div className="mt-2">
                     <textarea
                       id="message"
@@ -538,15 +605,17 @@ const Contact = () => {
                       }`}
                     />
                   </div>
+
                   {errors.message && (
                     <p className="mt-1.5 flex items-center gap-1 text-xs text-rose-500">
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                       <span>{errors.message}</span>
                     </p>
                   )}
+
                 </div>
 
-                {/* Send Message Button */}
+                {/* Send Button */}
                 <div>
                   <button
                     type="submit"
@@ -566,6 +635,7 @@ const Contact = () => {
                     )}
                   </button>
                 </div>
+
               </form>
 
             </div>
