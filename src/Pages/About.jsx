@@ -138,7 +138,7 @@ const About = () => {
       <div className="pointer-events-none absolute bottom-10 left-10 h-80 w-80 rounded-full bg-indigo-100/30 blur-3xl dark:bg-indigo-900/10" />
 
       <Container className="relative px-4 sm:px-6 lg:px-8">
-        
+
         {/* ================= SECTION HEADER ================= */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/90 px-4 py-1.5 text-xs font-semibold tracking-wider text-blue-700 uppercase shadow-2xs dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-300">
@@ -154,15 +154,8 @@ const About = () => {
           </h2>
         </div>
 
-        {/* ================= MAIN CONTENT GRID ================= */}
-        <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
-          
-          {/* ================= LEFT COLUMN: PROFILE CARD ================= */}
-        
-
-          {/* ================= RIGHT COLUMN: ABOUT DETAILS & SKILLS ================= */}
+        <div className="mt-12 items-start gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-8 lg:col-span-7">
-            
             {/* Bio Paragraph */}
             <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 sm:p-7">
               <p className="text-base leading-relaxed text-slate-700 transition-colors dark:text-slate-300 sm:text-lg">
