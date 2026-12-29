@@ -18,7 +18,7 @@ import {
   ArrowRight,
   ExternalLink,
 } from 'lucide-react'
-import { FaGithub, FaLinkedin, FaFacebook } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaFacebook, FaInstagram } from 'react-icons/fa'
 
 // Contact Information Card
 const ContactInfoCard = ({
@@ -96,7 +96,7 @@ const SocialLinkButton = ({ name, icon: Icon, url, hoverStyles }) => (
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    className={`inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${hoverStyles}`}
+    className={`inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-2 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 ${hoverStyles}`}
   >
     <Icon className="text-lg" />
     <span>{name}</span>
@@ -128,7 +128,6 @@ const Contact = () => {
       icon: Mail,
       title: 'Email Address',
       value: 'mdsohelrana.dev7@gmail.com',
-      subValue: 'Direct: mdsohelrana.dev7@gmail.com',
       link: 'mailto:mdsohelrana.dev7@gmail.com',
       bgColor: 'bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400',
     },
@@ -137,8 +136,7 @@ const Contact = () => {
       icon: Phone,
       title: 'Phone Number',
       value: '+880 1309497761',
-      subValue: 'Available: Sun - Thu, 9am - 8pm BST',
-      link: 'tel:+8801XXXXXXXXX',
+
 
       bgColor: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400',
     },
@@ -147,7 +145,6 @@ const Contact = () => {
       icon: MapPin,
       title: 'Location',
       value: 'Dhaka, Bangladesh',
-      subValue: 'Available for Remote Worldwide',
       link: 'https://maps.google.com/?q=Dhaka,Bangladesh',
       bgColor: 'bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-400',
     },
@@ -171,6 +168,12 @@ const Contact = () => {
       name: 'Facebook',
       icon: FaFacebook,
       url: 'https://facebook.com',
+      hoverStyles: 'hover:bg-blue-700 hover:text-white hover:border-blue-700',
+    },
+    {
+      name: 'Inastragram',
+      icon: FaInstagram,
+      url: 'https://www.instagram.com/mdsohelrana.dev7/',
       hoverStyles: 'hover:bg-blue-700 hover:text-white hover:border-blue-700',
     },
   ]
@@ -381,7 +384,7 @@ const Contact = () => {
                 Find Me On Social Media
               </h3>
 
-              <div className="mt-3 flex flex-wrap gap-3">
+              <div className="mt-3 flex  flex-wrap gap-2">
                 {socialLinks.map((social) => (
                   <SocialLinkButton
                     key={social.name}
