@@ -150,7 +150,7 @@ export const Heder = () => {
         )}
       </Container>
     </header>
-  )
+  ) 
 }
 
 export default Heder
