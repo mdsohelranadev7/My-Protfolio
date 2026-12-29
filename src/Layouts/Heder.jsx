@@ -12,10 +12,17 @@ export const Heder = () => {
   // Standard Navigation Links with React Router
   const navLinks = [
     { name: 'Home', path: '/' },
+<<<<<<< HEAD
     { name: 'About', path: '/#about' },
     { name: 'Services', path: '/#service' },
     { name: 'Projects', path: '/#project' },
     { name: 'Contact', path: '/#contact' },
+=======
+    { name: 'About', path: '/about' },
+    { name: 'Services', path: '/service' },
+    { name: 'Projects', path: '/project' },
+    { name: 'Contact', path: '/contact' },
+>>>>>>> 9c8f5d94051b1df0fdf086557722555871146eab
   ]
 
   // Check if link is active based on current URL pathname

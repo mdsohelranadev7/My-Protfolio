@@ -16,6 +16,7 @@ function App() {
       <Routes>
         <Route path="/" element={<RootLayouts />}>
           <Route index element={<Home />} />
+<<<<<<< HEAD
           <Route path="#about" element={<About />} />
           <Route path="#service" element={<Services />} />
           <Route path="#services" element={<Services />} />
@@ -23,6 +24,15 @@ function App() {
           <Route path="#project" element={<Project />} />
           <Route path="#projects" element={<Project />} />
           <Route path="#contact" element={<Contact />} />
+=======
+          <Route path="about" element={<About />} />
+          <Route path="service" element={<Services />} />
+          <Route path="services" element={<Services />} />
+          <Route path="skills" element={<Service />} />
+          <Route path="project" element={<Project />} />
+          <Route path="projects" element={<Project />} />
+          <Route path="contact" element={<Contact />} />
+>>>>>>> 9c8f5d94051b1df0fdf086557722555871146eab
           <Route path="*" element={<Error />} />
         </Route>
       </Routes>
