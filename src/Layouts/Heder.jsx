@@ -138,7 +138,7 @@ export const Heder = () => {
               <li className="pt-2">
                 <a
                   download="Sohel_Rana_Frontend_CV"
-                  href="/Sohel_Rana_Frontend_CV"
+                  href="Sohel_Rana_Frontend_CV"
                   className="flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
                 >
                   <Download className="h-4 w-4" />
