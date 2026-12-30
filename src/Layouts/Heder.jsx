@@ -74,11 +74,7 @@ export const Heder = () => {
               })}
             </ul>
           </nav>
-
-          {/* Right Actions: Download CV + Beautiful Theme Toggle */}
           <div className="flex items-center gap-2.5 sm:gap-3">
-
-            {/* Download CV Button */}
             <a
               href="/Sohel_Rana_Frontend_CV.pdf"
               download="Sohel_Rana_Frontend_CV.pdf"
@@ -87,8 +83,7 @@ export const Heder = () => {
               <Download className="h-3.5 w-3.5" />
               <span>Download CV</span>
             </a>
-
-            {/* Premium Theme Toggle Button with Smooth Animations */}
+            
             <button
               type="button"
               onClick={toggleTheme}
