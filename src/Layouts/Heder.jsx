@@ -80,7 +80,8 @@ export const Heder = () => {
 
             {/* Download CV Button */}
             <a
-              href="mailto:mdsohelrana.dev7@gmail.com?subject=Resume%20Request%20-%20Sohel%20Rana"
+              href="/Sohel_Rana_Frontend_CV.pdf"
+              download="Sohel_Rana_Frontend_CV.pdf"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-blue-200/90 bg-blue-50/80 px-3.5 py-2 text-xs font-semibold text-blue-700 shadow-2xs transition-all duration-200 hover:border-blue-300 hover:bg-blue-100 hover:text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-900/50"
             >
               <Download className="h-3.5 w-3.5" />
@@ -150,7 +151,7 @@ export const Heder = () => {
         )}
       </Container>
     </header>
-  ) 
+  )
 }
 
 export default Heder
